@@ -1,0 +1,9 @@
+{
+	"@metadata": {
+		"authors": [
+			"Josef Martiňák"
+		]
+	},
+	"filteraccess-desc": "Upřesnit přístupová práva podle geolokace.",
+	"countrycode": "Kód země návštěvníka"
+}

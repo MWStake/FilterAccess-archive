@@ -1,0 +1,19 @@
+{
+	"name": "FilterAccess",
+	"version": "1.0",
+	"author": "Josef Martiňák",
+	"url": "https://bitbucket.org/wikiskripta/filteraccess",
+	"descriptionmsg": "filteraccess-desc",
+	"license-name": "MIT",
+	"type": "other",
+	"status": "stable",
+	"requires": {
+		"MediaWiki": ">= 1.29.0"
+	},
+	"MessagesDirs": {
+		"FilterAccess": [
+			"i18n"
+		]
+	},
+	"manifest_version": 2
+}

@@ -1,0 +1,9 @@
+{
+	"@metadata": {
+		"authors": [
+			"Josef Martiňák"
+		]
+	},
+	"filteraccess-desc": "Refine users access based on IP location.",
+	"countrycode": "Country Code"
+}
