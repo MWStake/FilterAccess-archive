@@ -27,7 +27,7 @@ class CountryCode {
 		}
 		else $ccip = "";
 
-		if(substr($ccip,0,3) == "10." || $ccip=="195.113.48.5" || $ccip=="195.113.48.9" || $ccip=="195.113.70.110") {
+		if(substr($ccip,0,3) == "10." || $ccip=="195.113.48.5" || $ccip=="195.113.48.9" || $ccip=="195.113.70.110" || $ccip=="127.0.0.1") {
 			return "CZ";	// 1.LF
 		}
 		
