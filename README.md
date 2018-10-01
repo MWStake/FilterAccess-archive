@@ -26,7 +26,7 @@ Create file in /config/ folder named _$wgSitename.php_ and refine access here.
 If _CaptchaSettings_ extension installed, the _$countryFilter_ variable (true = allow captcha settings by geolocation) can be used here. Example:
 ```
 #### DON'T ERASE ####
-require_once("extensions/FilterAccess/CountryCode.class.php");
+require_once("$IP/extensions/FilterAccess/CountryCode.class.php");
 $cc = new CountryCode();
 $countryCode = $cc->getLocation();
 #################
