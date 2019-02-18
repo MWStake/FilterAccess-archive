@@ -5,14 +5,12 @@
 # @file
 
 # IPV4
-wget software77.net/geo-ip/?DL=1 -O /var/www/wiki/extensions/FilterAccess/data/IpToCountry.csv.gz
-gunzip -f /var/www/wiki/extensions/FilterAccess/data/IpToCountry.csv.gz
+curl -o /usr/local/www/apache24/data/wiki/extensions/FilterAccess/data/IpToCountry.csv.gz "http://software77.net/geo-ip/?DL=1"
+gunzip -f /usr/local/www/apache24/data/wiki/extensions/FilterAccess/data/IpToCountry.csv.gz
 # IPV6
-wget software77.net/geo-ip/?DL=7 -O /var/www/wiki/extensions/FilterAccess/data/IpToCountry.6R.csv.gz
-gunzip -f /var/www/wiki/extensions/FilterAccess/data/IpToCountry.6R.csv.gz
+curl -o /usr/local/www/apache24/data/wiki/extensions/FilterAccess/data/IpToCountry.6R.csv.gz "http://software77.net/geo-ip/?DL=7"
+gunzip -f /usr/local/www/apache24/data/wiki/extensions/FilterAccess/data/IpToCountry.6R.csv.gz
 # LIST OF CODES
-wget software77.net/geo-ip/?DL=6 -O /var/www/wiki/extensions/FilterAccess/data/country-codes.txt
-
+curl -o /usr/local/www/apache24/data/wiki/extensions/FilterAccess/data/country-codes.txt "http://software77.net/geo-ip/?DL=6"
 # Prepare CZ/SK data
-php /var/www/wiki/extensions/FilterAccess/cron/create_ws_data.php
-
+php /usr/local/www/apache24/data/wiki/extensions/FilterAccess/cron/create_ws_data.php
