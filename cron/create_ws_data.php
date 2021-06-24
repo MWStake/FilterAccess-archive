@@ -9,7 +9,7 @@
  */
 
 
-$path = "/var/www/wiki/extensions/FilterAccess/data";
+$path = "/usr/local/www/nginx/wiki/extensions/FilterAccess/data";
 $countries = array("CZ", "SK");
 
 
