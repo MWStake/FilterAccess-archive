@@ -4,17 +4,26 @@
  * Get CZ/SK ip addresses from whole database
  * @ingroup Extensions
  * @author Josef Martiňák
- * @license MIT
- * @file
  */
 
-
 $path = "/usr/local/www/nginx/wiki/extensions/FilterAccess/data";
-$countries = array("CZ", "SK");
 
+// get geoname id's for CZ and SK
+$countries = [];
+$handle = @fopen("$path/GeoLite2-Country-Locations-en.csv", "r");
+while (($line = fgets($handle, 4096)) !== false) {
+	if(preg_match('/([0-9]*),.*?,(CZ|SK),/', $line, $m)) $countries[$m[2]] = $m[1];
+	if(sizeof($countries) == 2) break;
+}
 
 # IPV4
-$handle = @fopen("$path/IpToCountry.csv", "r");
+
+// old
+// "16777216","16777471","apnic","1313020800","AU","AUS","Australia"
+// new
+// 2.16.61.100/30,2921044,2750405,,0,0
+
+$handle = @fopen("$path/GeoLite2-Country-Blocks-IPv4.csv", "r");
 $ipv4dataHandle = @fopen("$path/ipv4.csv", "w");
 while (($line = fgets($handle, 4096)) !== false) {
 	if(preg_match("/^\"(\d*)\",\"(\d*)\",\"(\w*)\",\"(\d*)\",\"([a-zA-Z]{2})\".*$/",$line,$matches)){
@@ -30,6 +39,12 @@ fclose($ipv4dataHandle);
 
 
 #IPV6
+
+// old
+// 2001:200::-2001:3ff:ffff:ffff:ffff:ffff:ffff:ffff,ZZ,iana,930787200
+// new
+// 2001:2e8::/32,1861060,1861060,,0,0
+
 $handle = @fopen("$path/IpToCountry.6R.csv", "r");
 $ipv6dataHandle = @fopen("$path/ipv6.csv", "w");
 while (($line = fgets($handle, 4096)) !== false) {
@@ -55,7 +70,6 @@ fclose($handle);
 fclose($ipv6dataHandle);
 
 
-
 function ipaddress_to_ipnumber($ipaddress) {
 	$pton = @inet_pton($ipaddress);
 	if (!$pton) { return false; }
@@ -66,5 +80,12 @@ function ipaddress_to_ipnumber($ipaddress) {
 	return base_convert(ltrim($number, '0'), 2, 10);
 }
 
+function cidrToRange($cidr) {
+	$range = array();
+	$cidr = explode('/', $cidr);
+	$range[0] = long2ip((ip2long($cidr[0])) & ((-1 << (32 - (int)$cidr[1]))));
+	$range[1] = long2ip((ip2long($range[0])) + pow(2, (32 - (int)$cidr[1])) - 1);
+	return $range;
+}
 
 ?>

@@ -5,7 +5,7 @@ Get country code of an IP address and refine users' access
 ## Description
 
 * Extension reads the country code of a visitor and refine users' access.
-* Version 1.0
+* Version 1.1
 
 ## Installation
 
@@ -18,7 +18,7 @@ wfLoadExtension( 'FilterAccess' );
 require_once("$IP/extensions/FilterAccess/config/$wgSitename.php");
 ```
 
-* Set correct paths in _cron/update_ipdb.sh_ and create cron job. Once a month should be enough.
+* Set correct paths in _cron/update_ipdb.sh_ and create cron job. Once a week should be enough.
 
 ## Configuration
 
@@ -49,7 +49,17 @@ if( !empty($countryFilter) && isset($_SERVER["REMOTE_ADDR"]) ){
 else $wgCaptchaTriggers['edit'] = false;
 ```
 
+## Release Notes
+
+### 1.1
+
+* Changing geolocation service to https://www.maxmind.com/
+
+### Third party code
+
+* [ip-lib](https://github.com/mlocati/ip-lib)
+
 ## Authors and license
 
 * [Josef Martiňák](https://www.wikiskripta.eu/w/User:Josmart)
-* MIT License, Copyright (c) 2018 First Faculty of Medicine, Charles University
+* MIT License, Copyright (c) 2021 First Faculty of Medicine, Charles University
